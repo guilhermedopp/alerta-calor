@@ -20,15 +20,16 @@ def cyl_y(cx, cz, r, y0, y1, n=64):
     return Manifold.cylinder(y1 - y0, r, r, n).rotate([-90, 0, 0]).translate([cx, y0, cz])
 
 
-def buzzer_copo(bx, bz, TF, prof=8.0, r_in=6.45, parede=1.5):
-    """Copo liso para o buzzer Ø12 (furo Ø12,9). Se ficar folgado, uma gota de cola quente atrás."""
+def buzzer_copo(bx, bz, TF, prof=8.0, r_in=6.15, parede=1.5):
+    """Copo liso para o buzzer Ø12 (furo Ø12,3, o menor que entrou sem forçar na peça de teste; era 12,9).
+    Se ficar folgado, uma gota de cola quente atrás."""
     return cyl_y(bx, bz, r_in + parede, TF, TF + prof) - cyl_y(bx, bz, r_in, TF - 1, TF + prof + 1)
 
 
-def aht_trilho(x0, x1, T, part_z, floor_x0, folga=0.35):
+def aht_trilho(x0, x1, T, part_z, floor_x0, folga=0.2):
     """Trilho do AHT20 (placa 15 x 15 x 1,6 em pé, sensores para a frente).
     A placa entra em pé na área livre da esquerda e desliza para a direita até o batente.
-    Rasgo de 1,6 + 2 x folga; abas de 2 mm; rampas de 45° para imprimir de frente para a mesa."""
+    Rasgo de 1,6 + 2 x 0,2 = 2,0 (o menor da peça de teste, entrou sem forçar; era 2,3); abas de 2 mm; rampas de 45° para imprimir de frente para a mesa."""
     yf0, yf1 = 12.0 - 0.8 - folga, 12.0 + 0.8 + folga   # placa centrada em y = 12
     A = 2.0                                             # espessura das abas
     zb = T + 0.5                                        # fundo do rasgo = base da placa

@@ -47,7 +47,7 @@ SKIN = 0.8                              # pele do anel de luz (era 0,6)
 PIR = (51.0, 57.5, 12.8)                # furo da capa Ø12 do AM312 (era 12,4 com nervuras)
 BUZ = (51.0, 43.5)
 BTN = (51.0, 29.5)
-B_TOPO, B_ABA, B_TOPO_H, B_ALT, B_SALTO = 10.0, 12.0, 3.0, 10.0, 0.5
+B_TOPO, B_ABA, B_TOPO_H, B_ALT, B_SALTO = 12.0, 12.0, 3.0, 10.0, 0.5   # capa de 12 mm (passou no furo de 12,4)
 
 # placa de circuito 40 x 30 na tampa. Desceu 1 mm em relação à v4b: na v4b o canto de cima
 # da placa encostava na bossa do parafuso de cima à direita.
@@ -87,11 +87,15 @@ body = outer - cavity
 rx, rz, ri, ro = RING
 body -= cyl_y(rx, rz, ro, SKIN, TF + 0.01) - cyl_y(rx, rz, ri, -1, TF + 1)
 # copo de luz em funil a 45° (o fundo plano da v4b era uma ponte de Ø25 mm na impressão)
+# LED: na peça de teste o corpo do LED só entrou sem forçar no furo de Ø6,0 e a aba parou em cima.
+# Então a garganta do funil tem Ø6,0 (a aba encosta nela) e, atrás, um furo de Ø6,8 recebe a aba.
+LED_R, LED_ABA_R = 3.0, 3.4
 F0 = TF + 2.0                       # início do funil
-F1 = F0 + (ro - 2.8)                # 45°: o raio cai de 12,5 para 2,8
-cup = Manifold.hull(cyl_y(rx, rz, ro + 2.0, TF, F0) + cyl_y(rx, rz, 4.8, F1, F1 + 2.5))
-cup -= Manifold.hull(cyl_y(rx, rz, ro, TF - 0.1, F0) + cyl_y(rx, rz, 2.8, F1, F1 + 0.01))
-cup -= cyl_y(rx, rz, 2.8, F0, F1 + 3)                               # furo do LED Ø5,6 (era 5,2)
+F1 = F0 + (ro - LED_R)              # 45°: o raio cai de 12,5 para 3,0
+cup = Manifold.hull(cyl_y(rx, rz, ro + 2.0, TF, F0) + cyl_y(rx, rz, LED_ABA_R + 1.8, F1, F1 + 3.0))
+cup -= Manifold.hull(cyl_y(rx, rz, ro, TF - 0.1, F0) + cyl_y(rx, rz, LED_R, F1, F1 + 0.01))
+cup -= cyl_y(rx, rz, LED_R, F0, F1 + 0.5)                           # garganta Ø6,0 (era 5,6)
+cup -= cyl_y(rx, rz, LED_ABA_R, F1 + 0.5, F1 + 4)                   # aba do LED Ø6,8
 body += cup
 
 # PIR: furo liso Ø12,8 (a aba Ø13,34 encosta atrás da parede)
@@ -110,7 +114,7 @@ bx, bz = BTN
 y_topo = -B_SALTO
 y_aba = y_topo + B_TOPO_H
 y_fundo = y_topo + B_ALT
-hf = B_TOPO / 2 + 0.45                      # furo quadrado: folga 0,45 por lado (era 0,25)
+hf = 12.4 / 2                               # furo quadrado de 12,4 (o menor que passou na peça de teste; era 10,9)
 body -= box(bx - hf, -1, bz - hf, bx + hf, TF + 1, bz + hf)
 ha = B_ABA / 2 + 0.5
 body -= box(bx - ha, y_aba, bz - ha, bx + ha, TF + 1, bz + ha)
@@ -144,7 +148,10 @@ body -= Manifold.batch_hull([_c(USB['y'] + a * _dy, USB['z'] + b * _dz) for a in
 
 # bossas dos parafusos
 for cx, cz in SCREWS:
-    body += cyl_y(cx, cz, BOSS_R, TF, BODY_D)
+    # bossa ligada ao canto por uma aba maciça: na peça de teste a bossa solta (Ø2,5) quebrou na base
+    sx, sz = np.sign(cx - W / 2), np.sign(cz - H / 2)
+    aba = Manifold.hull(cyl_y(cx, cz, BOSS_R, TF, BODY_D) + cyl_y(cx + sx * 5, cz + sz * 5, BOSS_R, TF, BODY_D))
+    body += (aba ^ outer) + cyl_y(cx, cz, BOSS_R, TF, BODY_D)
     body -= cyl_y(cx, cz, PILOT_R, 8, BODY_D + 1, 32)
 
 # ------------------------------------------------ TAMPA (Y local: 0 = face interna, negativo = para dentro)

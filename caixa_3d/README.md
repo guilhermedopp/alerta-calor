@@ -15,12 +15,25 @@ Mesmo tamanho e mesma aparência da v4. A v4b foi desenhada para PETG/Tritan e, 
 | Suporte difícil de tirar na frente | A frente agora é lisa e fica inteira na mesa. O painel preto é colado por cima, alinhado pelos furos. O copo de luz virou um funil a 45° (o fundo plano era uma ponte de 25 mm). |
 | Paredes frágeis, rachando | Paredes de 3,0 mm (eram 2,4), divisória de 2,4 mm, bossas dos parafusos mais grossas |
 | Detalhes finos falhando | Sem presilhas de 1,3 mm nem nervuras de aperto. Furos de ventilação Ø2,8 (eram Ø2,2), furos do buzzer Ø2,4 (eram Ø1,8), pele do anel de luz de 0,8 mm (era 0,6) |
-| Furos externos apertados | PIR Ø12,8 (era 12,4 com nervuras), LED Ø5,6 (era 5,2), botão 10,9 mm (era 10,5), USB-C 8 × 13,5 mm (era 7 × 12,5) |
+| Furos externos apertados | PIR Ø12,8 (era 12,4 com nervuras), LED Ø6,0 com a aba parando na garganta do funil (era 5,2), botão 12,4 mm (era 10,5), USB-C 8 × 13,5 mm (era 7 × 12,5) |
 | Placa e presilhas apertadas | A placa de circuito desliza em dois trilhos na tampa, com 0,4 mm de folga. Ela desceu 1 mm, porque na v4b o canto encostava numa bossa. |
-| Tampa apertada | Ressalto de centralização com 0,4 mm de folga, furos dos parafusos Ø3,6 (eram 3,4) e furos guia Ø2,8 para M3 autoatarraxante em ABS (eram 2,5) |
-| AHT20 e buzzer | Rasgo do AHT20 de 2,3 mm (era 1,9). Copo do buzzer liso, Ø12,9 (era com nervuras de aperto) |
+| Tampa apertada | Ressalto de centralização com 0,4 mm de folga, furos dos parafusos Ø3,6 (eram 3,4) e furos guia Ø2,8 para M3 autoatarraxante em ABS (eram 2,5). As bossas ficam presas ao canto por uma aba maciça. |
+| AHT20 e buzzer | Rasgo do AHT20 de 2,0 mm (era 1,9). Copo do buzzer liso, Ø12,3 (era com nervuras de aperto) |
 
-O que ficar folgado leva uma gota de cola quente: lente do PIR, buzzer, LED.
+Os tamanhos dos furos e encaixes vêm da peça de teste completa (`teste_encaixes_completo.stl`), impressa em ABS no IFAL: em cada linha ficou o menor tamanho que entrou sem forçar.
+
+| Encaixe | Tamanho escolhido |
+|---|---|
+| LED | Ø6,0 |
+| lente do PIR | Ø12,8 |
+| botão | 12,4 |
+| copo do buzzer | Ø12,3 |
+| rasgo do AHT20 | 2,0 |
+| rasgo do USB-C | 8 × 13,5 |
+| trilho da placa | 2,0 (a placa deslizou em todos) |
+| furo guia da bossa | Ø2,8 (ainda sem teste com parafuso) |
+
+O que ficar folgado leva uma gota de cola quente: lente do PIR, buzzer, LED. O botão também leva uma gota atrás, na guia: como a capa tem o mesmo tamanho do corpo, só a travessa de trás segura o botão.
 
 ## Arquivos
 
