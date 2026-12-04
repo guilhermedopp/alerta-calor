@@ -1,4 +1,20 @@
-# Caixa v5 (70 × 69 × 40 mm), para ABS
+# Caixa v6 (70 × 69 × 40 mm), para ABS
+
+**v6 (atual):** revisão da v5 depois da primeira caixa impressa. Arquivos `caixa_alerta_*_v6.stl` e `caixa_alerta_mesa_completa_v6.stl` (as 4 peças numa mesa só).
+
+| Problema na caixa v5 impressa | Mudança na v6 |
+|---|---|
+| Rasgos de ventilação das laterais cheios de fiapos | Laterais lisas, só com o rasgo do USB-C. A ventilação de trás da câmara do sensor passou para a tampa: 18 furos Ø3,0 que imprimem limpos com a tampa deitada |
+| Trilhos da tampa e paredes frágeis | Tampa de 3,0 mm (era 2,4), trilhos com parede de 3,0 mm (era 2,0), abas de 2,0 mm (eram 1,2) e reforço em rampa na base de cada trilho. Ressalto de centralização de 2,0 × 2,0 mm (era 1,6 × 1,5) |
+| LED um pouco folgado | Garganta do funil Ø5,8 (era 6,0) |
+
+Os encaixes aprovados ficaram iguais: PIR, botão, buzzer, AHT20, USB-C e a folga da placa nos trilhos.
+
+No fatiador, use **7 perímetros**: as paredes de 3 mm saem maciças, sem preenchimento por dentro, e a face de fora fica lisa.
+
+---
+
+## Caixa v5
 
 <p align="center">
   <img src="imagens/caixa_v5_frente.png" width="300" alt="Caixa v5 vista de frente, com o painel preto e o anel de luz">
