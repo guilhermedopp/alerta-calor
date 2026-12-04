@@ -86,3 +86,31 @@ def placa_trilhos(bx0, bx1, bz0, bz1, x_fim_cima, x_fim_baixo, back=-6.0, esp=1.
         trilho -= boca
         m += trilho
     return m
+
+
+def aht_gaveta(x, T, part_z, y_frente=5.5, y_fim=24.0, esp=1.6, folga=0.2, lado=15.0,
+               borda_baixo=1.2, borda_cima=1.0, parede=1.6):
+    """v6: o AHT20 entra pela abertura de trás, como uma gaveta, em vez de deslizar de lado lá no fundo.
+
+    A plaquinha (15 x 15 x 1,6) fica em pé, de lado para a frente (paralela ao fluxo de ar), com a borda dos
+    pinos virada para trás. Dois trilhos seguram as bordas de baixo e de cima: um no piso e outro preso
+    embaixo da divisória. É só empurrar a placa por trás até encostar no batente da frente.
+    Os trilhos correm na direção Y, que é a vertical na impressão (frente na mesa): imprimem sem ponte.
+    x = centro da placa; rasgo de 1,6 + 2 x 0,2 = 2,0 (o tamanho aprovado na peça de teste).
+    """
+    g = esp / 2 + folga
+    z_cima = part_z                                   # face de baixo da divisória
+    m = Manifold()
+    for s in (-1, 1):
+        # trilho de baixo (no piso) e de cima (embaixo da divisória)
+        m += box(x + s * g if s > 0 else x - g - parede, y_frente, T, x + g + parede if s > 0 else x - g, y_fim, T + borda_baixo)
+        m += box(x + s * g if s > 0 else x - g - parede, y_frente, z_cima - borda_cima - 0.5, x + g + parede if s > 0 else x - g, y_fim, z_cima + 0.01)
+    # batente da frente (a placa encosta nele) e reforço que liga os dois trilhos de cima à divisória
+    # (só em cima e embaixo, para não tapar o furo de ventilação da frente que fica na frente da placa)
+    m += box(x - g - parede, y_frente - 2.0, T, x + g + parede, y_frente, T + 3.0)
+    m += box(x - g - parede, y_frente - 2.0, z_cima - 3.0, x + g + parede, y_frente, z_cima + 0.01)
+    # entrada em funil na ponta de trás dos trilhos (0,5 mm a mais de cada lado, em 3 mm)
+    for z0, z1 in ((T - 0.1, T + borda_baixo + 0.1), (z_cima - borda_cima - 0.6, z_cima + 0.1)):
+        m -= Manifold.hull(box(x - g - 0.5, y_fim - 0.01, z0, x + g + 0.5, y_fim + 0.01, z1) +
+                           box(x - g, y_fim - 3.0, z0, x + g, y_fim - 2.99, z1))
+    return m

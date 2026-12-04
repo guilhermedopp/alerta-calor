@@ -7,6 +7,9 @@
 | Rasgos de ventilação das laterais cheios de fiapos | Laterais lisas, só com o rasgo do USB-C. A ventilação de trás da câmara do sensor passou para a tampa: 18 furos Ø3,0 que imprimem limpos com a tampa deitada |
 | Trilhos da tampa e paredes frágeis | Tampa de 3,0 mm (era 2,4), trilhos com parede de 3,0 mm (era 2,0), abas de 2,0 mm (eram 1,2) e reforço em rampa na base de cada trilho. Ressalto de centralização de 2,0 × 2,0 mm (era 1,6 × 1,5) |
 | LED um pouco folgado | Garganta do funil Ø5,8 (era 6,0) |
+| AHT20 difícil de colocar (deslizava de lado lá no fundo) | O AHT20 entra **por trás, como uma gaveta**: fica de lado, com a borda dos pinos virada para a tampa, e é empurrado até o batente da frente. Um trilho no piso e outro embaixo da divisória seguram as bordas (rasgo de 2,0 mm). Peça de teste: `teste_aht_gaveta_v6.stl` |
+
+<p align="center"><img src="imagens/caixa_v6_aht_gaveta.png" width="640" alt="Cortes da câmara do sensor mostrando o AHT20 de lado entre os dois trilhos e entrando por trás"></p>
 
 Os encaixes aprovados ficaram iguais: PIR, botão, buzzer, AHT20, USB-C e a folga da placa nos trilhos.
 

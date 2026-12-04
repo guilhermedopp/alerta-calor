@@ -144,7 +144,8 @@ for z in (7.5, 12.5):
         body -= cyl_y(x, z, 1.4, -1, TF + 1, 24)         # furos Ø2,8 (eram Ø2,2)
 # (v6: sem rasgos nas laterais; a ventilação de trás fica na tampa)
 SX = 35.0
-body += bercos.aht_trilho(SX - 7.5, SX + 7.5, T, PART_Z, 12.0)
+# AHT20 em gaveta: entra por trás, empurrado até o batente (v6; na v5 deslizava de lado, difícil de alcançar)
+body += bercos.aht_gaveta(SX, T, PART_Z)
 
 # USB-C na lateral direita: rasgo arredondado 8 x 13,5
 _r = 1.5
